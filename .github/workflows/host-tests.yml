@@ -1,0 +1,11 @@
+name: host-tests
+on: [push, pull_request]
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4      # submodule not needed: the host tests use only ibst_controller.h
+      - name: Build (C++11, as on the Due) and run
+        run: |
+          g++ -std=c++11 -O2 -Wall -Wextra -pedantic -Werror -o host_test test/host_test.cpp
+          ./host_test test/capture_external_brake_request.csv

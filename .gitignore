@@ -1,0 +1,6 @@
+ibst_test_controller/build_id.h
+build/
+host_test
+host_test.exe
+*.bin
+*.elf

@@ -1,0 +1,89 @@
+VERSION "MUNRO_IBST_TESTCTRL_A4"
+
+
+NS_ :
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	BA_DEF_DEF_
+
+BS_:
+
+BU_: LAPTOP TEST_CTRL
+
+BO_ 1536 TestCtrl_Command: 8 LAPTOP
+ SG_ Cmd_Counter : 0|4@1+ (1,0) [0|15] "" TEST_CTRL
+ SG_ Cmd_Command : 8|8@1+ (1,0) [0|2] "" TEST_CTRL
+ SG_ Cmd_Profile : 16|8@1+ (1,0) [0|2] "" TEST_CTRL
+ SG_ Cmd_ApplyFlow : 24|8@1+ (0.1,0) [0|25.5] "ml/s" TEST_CTRL
+ SG_ Cmd_ApplyTime : 32|8@1+ (0.1,0) [0|25.5] "s" TEST_CTRL
+ SG_ Cmd_HoldTime : 40|8@1+ (1,0) [0|255] "s" TEST_CTRL
+ SG_ Cmd_ReleaseFlow : 48|8@1+ (0.1,0) [0|25.5] "ml/s" TEST_CTRL
+ SG_ Cmd_FaultInject : 56|8@1+ (1,0) [0|2] "" TEST_CTRL
+
+BO_ 1538 TestCtrl_VehicleData: 8 LAPTOP
+ SG_ Veh_Counter : 0|4@1+ (1,0) [0|15] "" TEST_CTRL
+ SG_ Veh_Speed : 8|8@1+ (1,0) [0|255] "kph" TEST_CTRL
+ SG_ Veh_LinePressure : 16|8@1+ (1,0) [0|255] "bar" TEST_CTRL
+
+BO_ 1537 TestCtrl_Status: 8 TEST_CTRL
+ SG_ Sts_Counter : 0|4@1+ (1,0) [0|15] "" LAPTOP
+ SG_ Sts_State : 8|8@1+ (1,0) [0|4] "" LAPTOP
+ SG_ Sts_HeartbeatLost : 16|1@1+ (1,0) [0|1] "" LAPTOP
+ SG_ Sts_IbstNotReady : 17|1@1+ (1,0) [0|1] "" LAPTOP
+ SG_ Sts_TimeCap : 18|1@1+ (1,0) [0|1] "" LAPTOP
+ SG_ Sts_CommandClamped : 19|1@1+ (1,0) [0|1] "" LAPTOP
+ SG_ Sts_ReleaseCommanded : 20|1@1+ (1,0) [0|1] "" LAPTOP
+ SG_ Sts_VehDataStale : 21|1@1+ (1,0) [0|1] "" LAPTOP
+ SG_ Sts_AbsHold : 22|1@1+ (1,0) [0|1] "" LAPTOP
+ SG_ Sts_AlertFault : 23|1@1+ (1,0) [0|1] "" LAPTOP
+ SG_ Sts_FlowTarget : 24|16@1+ (0.0078125,-252) [-40|40] "ml/s" LAPTOP
+ SG_ Sts_Armed : 40|1@1+ (1,0) [0|1] "" LAPTOP
+ SG_ Sts_ExtRequestEnable : 41|1@1+ (1,0) [0|1] "" LAPTOP
+ SG_ Sts_DataSource : 42|2@1+ (1,0) [0|2] "" LAPTOP
+ SG_ Sts_IbstStatus : 44|3@1+ (1,0) [0|7] "" LAPTOP
+ SG_ Sts_BuildId : 48|16@1+ (1,0) [0|65535] "" LAPTOP
+
+
+
+CM_ "Munro iBooster test controller DBC, rev A4. Command and status frames between the test laptop and the test controller (a spare Series-M VCU) on the iBooster's yaw network. The controller also listens, read-only, on vehicle CAN, for the VP1 external-braking test. Load alongside Munro_iBooster_Gen2_test_A5.dbc. Kept in step with ibst_test_controller (A4 adds Sts_Armed and Sts_IbstStatus).";
+CM_ BU_ LAPTOP "Test laptop / CAN tool on the yaw network.";
+CM_ BU_ TEST_CTRL "Test controller: spare Series-M VCU running the test firmware.";
+CM_ BO_ 1536 "Command frame, laptop to test controller, every 20 ms. Doubles as a heartbeat: if Cmd_Counter stops changing for 100 ms the controller aborts (ramps to release, clears the request flags).";
+CM_ SG_ 1536 Cmd_Counter "Must change on every frame.";
+CM_ SG_ 1536 Cmd_Command "A run starts on a change to 1 (RUN) only from idle, armed and with the iBooster READY. The controller arms on a live 0 (IDLE) and disarms whenever the heartbeat is lost, including at power-up. 2 releases immediately. After an abort the controller waits for 0.";
+CM_ SG_ 1536 Cmd_Profile "1 = apply at ApplyFlow for ApplyTime, hold, release. 2 = apply at ApplyFlow until the rod stops, hold, release.";
+CM_ SG_ 1536 Cmd_ApplyFlow "Controller clamps to 10 ml/s and sets Sts_CommandClamped. Range left wider so clamping can be tested.";
+CM_ SG_ 1536 Cmd_ApplyTime "Profile 1 only.";
+CM_ SG_ 1536 Cmd_HoldTime "The controller caps a whole run at 10 s from first apply to start of release.";
+CM_ SG_ 1536 Cmd_ReleaseFlow "Sent to the iBooster as a negative flow. Clamped to 10 ml/s. Abort release uses 5 ml/s.";
+CM_ SG_ 1536 Cmd_FaultInject "1 = corrupt the 0x38B/C/D checksums (test 1.5). 2 = stop sending 0x221 (test 1.2).";
+CM_ BO_ 1538 "Optional override, laptop to test controller, every 20 ms. The controller normally reads speed and pressure itself on its read-only vehicle-CAN channel; while this frame is live (counter changing) its values replace them, e.g. fixed values for test 1.4. Stop sending it to return to vehicle CAN.";
+CM_ SG_ 1538 Veh_Counter "Must change on every frame.";
+CM_ BO_ 1537 "Status frame, test controller to laptop, every 20 ms.";
+CM_ SG_ 1537 Sts_FlowTarget "Flow target actually sent in 0x38C (raw 32256 = 0 = hold).";
+CM_ SG_ 1537 Sts_ExtRequestEnable "Request flag sent in 0x38C bit 14.";
+CM_ SG_ 1537 Sts_VehDataStale "No live source (no 0x602 override and no vehicle-CAN data): speed and pressure sent to the iBooster as 0.";
+CM_ SG_ 1537 Sts_AbsHold "ABS_Active on vehicle CAN during an apply: flow held at 0x7E00.";
+CM_ SG_ 1537 Sts_AlertFault "iBooster alert-matrix fault bit set (party-frame/power-state comms bits excluded): run refused or aborted with release.";
+CM_ SG_ 1537 Sts_DataSource "Source of the speed and pressure sent to the iBooster.";
+CM_ SG_ 1537 Sts_Armed "1 = a live IDLE has been seen since power-up or the last heartbeat loss; a RUN will be accepted.";
+CM_ SG_ 1537 Sts_IbstStatus "iBooster status from 0x39D as last received (5 = READY, 6 = ACTUATION).";
+CM_ SG_ 1537 Sts_BuildId "First four hex digits of the firmware git hash.";
+BA_DEF_ BO_ "GenMsgSendType" ENUM "Cyclic","NoMsgSendType";
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 10000;
+BA_DEF_DEF_ "GenMsgSendType" "NoMsgSendType";
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "GenMsgSendType" BO_ 1536 0;
+BA_ "GenMsgCycleTime" BO_ 1536 20;
+BA_ "GenMsgSendType" BO_ 1537 0;
+BA_ "GenMsgSendType" BO_ 1538 0;
+BA_ "GenMsgCycleTime" BO_ 1538 20;
+BA_ "GenMsgCycleTime" BO_ 1537 20;
+VAL_ 1536 Cmd_Command 0 "IDLE" 1 "RUN" 2 "RELEASE" ;
+VAL_ 1536 Cmd_Profile 0 "NONE" 1 "APPLY_HOLD_RELEASE" 2 "RAMP_TO_ROD_STOP" ;
+VAL_ 1536 Cmd_FaultInject 0 "NONE" 1 "CORRUPT_IBST_CHECKSUM" 2 "OMIT_0x221" ;
+VAL_ 1537 Sts_State 0 "IDLE" 1 "APPLY" 2 "HOLD" 3 "RELEASE" 4 "ABORT_RELEASE" ;
+VAL_ 1537 Sts_DataSource 0 "NONE" 1 "VEHICLE_CAN" 2 "OVERRIDE_0x602" ;
+VAL_ 1537 Sts_IbstStatus 0 "OFF" 1 "INIT" 2 "FAILURE" 3 "DIAGNOSTIC" 4 "ACTIVE_GOOD_CHECK" 5 "READY" 6 "ACTUATION" ;

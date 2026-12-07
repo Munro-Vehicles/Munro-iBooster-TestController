@@ -1,0 +1,332 @@
+VERSION "MUNRO_IBST_GEN2_TEST_A5"
+
+
+NS_ :
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	BA_DEF_DEF_
+	BO_TX_BU_
+
+BS_:
+
+BU_: ESP_SIM IBST
+
+BO_ 907 ESP_private1: 4 ESP_SIM
+ SG_ ESP_private1Checksum : 0|8@1+ (1,0) [0|255] "" IBST
+ SG_ ESP_private1Counter : 8|4@1+ (1,0) [0|15] "" IBST
+ SG_ ESP_private1Unknown12 : 12|2@1+ (1,0) [0|3] "" IBST
+ SG_ ESP_private1Bit14 : 14|1@1+ (1,0) [0|1] "" IBST
+ SG_ ESP_private1Unknown15 : 15|1@1+ (1,0) [0|1] "" IBST
+ SG_ ESP_vehicleSpeed : 16|8@1+ (1.44,0) [0|367.2] "kph" IBST
+ SG_ ESP_brakePressure : 24|8@1+ (1,0) [0|255] "bar" IBST
+
+BO_ 908 ESP_private2: 4 ESP_SIM
+ SG_ ESP_private2Checksum : 0|8@1+ (1,0) [0|255] "" IBST
+ SG_ ESP_private2Counter : 8|4@1+ (1,0) [0|15] "" IBST
+ SG_ ESP_private2Unknown12 : 12|2@1+ (1,0) [0|3] "" IBST
+ SG_ ESP_extRequestEnable : 14|1@1+ (1,0) [0|1] "" IBST
+ SG_ ESP_private2Unknown15 : 15|1@1+ (1,0) [0|1] "" IBST
+ SG_ ESP_qTargetExt : 16|16@1+ (0.0078125,-252) [-110|60] "ml/s" IBST
+
+BO_ 909 ESP_private3: 7 ESP_SIM
+ SG_ ESP_private3Checksum : 0|8@1+ (1,0) [0|255] "" IBST
+ SG_ ESP_private3Counter : 8|4@1+ (1,0) [0|15] "" IBST
+ SG_ ESP_private3Unknown12 : 12|4@1+ (1,0) [0|15] "" IBST
+ SG_ ESP_private3Byte2 : 16|8@1+ (1,0) [0|255] "" IBST
+ SG_ ESP_private3Byte3 : 24|8@1+ (1,0) [0|255] "" IBST
+ SG_ ESP_private3Byte4 : 32|8@1+ (1,0) [0|255] "" IBST
+ SG_ ESP_private3Bits40 : 40|3@1+ (1,0) [0|7] "" IBST
+ SG_ ESP_pMcVirtual : 43|11@1+ (0.15,-30) [-30|277] "bar" IBST
+ SG_ ESP_private3Bits54 : 54|2@1+ (1,0) [0|3] "" IBST
+
+BO_ 545 VCFRONT_LVPowerState: 8 ESP_SIM
+ SG_ VCFRONT_LVPowerStateIndex M : 0|5@1+ (1,0) [0|1] "" IBST
+ SG_ VCFRONT_vehiclePowerState : 5|2@1+ (1,0) [0|3] "" IBST
+ SG_ VCFRONT_espLVState m0 : 10|2@1+ (1,0) [0|3] "" IBST
+ SG_ VCFRONT_iBoosterLVState m0 : 24|2@1+ (1,0) [0|3] "" IBST
+ SG_ VCFRONT_index1Raw m1 : 8|40@1+ (1,0) [0|1099511627775] "" IBST
+ SG_ VCFRONT_LVPowerStateCounter : 52|4@1+ (1,0) [0|15] "" IBST
+ SG_ VCFRONT_LVPowerStateChecksum : 56|8@1+ (1,0) [0|255] "" IBST
+
+BO_ 925 ID39DIBST_status: 5 IBST
+ SG_ IBST_statusChecksum : 0|8@1+ (1,0) [0|255] "" ESP_SIM
+ SG_ IBST_statusCounter : 8|4@1+ (1,0) [0|15] "" ESP_SIM
+ SG_ IBST_iBoosterStatus : 12|3@1+ (1,0) [0|6] "" ESP_SIM
+ SG_ IBST_driverBrakeApply : 16|2@1+ (1,0) [0|3] "" ESP_SIM
+ SG_ IBST_internalState : 18|3@1+ (1,0) [0|6] "" ESP_SIM
+ SG_ IBST_sInputRodDriver : 21|12@1+ (0.015625,-5) [-5|47] "mm" ESP_SIM
+
+BO_ 910 IBST_private1: 6 IBST
+ SG_ IBST_private1Checksum : 0|8@1+ (1,0) [0|255] "" ESP_SIM
+ SG_ IBST_private1Counter : 8|4@1+ (1,0) [0|15] "" ESP_SIM
+ SG_ IBST_private1Unknown12 : 12|4@1+ (1,0) [0|15] "" ESP_SIM
+ SG_ IBST_inputRod : 16|12@1+ (0.015625,-5) [-5|58.98] "mm" ESP_SIM
+ SG_ IBST_private1Bits28 : 28|4@1+ (1,0) [0|15] "" ESP_SIM
+ SG_ IBST_outputRod : 32|12@1+ (0.015625,-5) [-5|58.98] "mm" ESP_SIM
+ SG_ IBST_private1Bits44 : 44|4@1+ (1,0) [0|15] "" ESP_SIM
+
+BO_ 911 IBST_private2: 6 IBST
+ SG_ IBST_private2Checksum : 0|8@1+ (1,0) [0|255] "" ESP_SIM
+ SG_ IBST_private2Counter : 8|4@1+ (1,0) [0|15] "" ESP_SIM
+ SG_ IBST_private2Unknown12 : 12|4@1+ (1,0) [0|15] "" ESP_SIM
+ SG_ IBST_private2Byte2 : 16|8@1+ (1,0) [0|255] "" ESP_SIM
+ SG_ IBST_private2Byte3 : 24|8@1+ (1,0) [0|255] "" ESP_SIM
+ SG_ IBST_private2Byte4 : 32|8@1+ (1,0) [0|255] "" ESP_SIM
+ SG_ IBST_private2Byte5 : 40|8@1+ (1,0) [0|255] "" ESP_SIM
+
+BO_ 861 IBST_alertMatrix: 8 IBST
+ SG_ alertMatrixIndex M : 0|4@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ microSupplyError m0 : 4|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ HWBISTError m0 : 5|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ RAMFault m0 : 6|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ flashFault m0 : 7|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ microSafetyFault m0 : 8|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ microSafetyLogicFault m0 : 9|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ RBCPUException m0 : 10|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ stackOverUnderFlow m0 : 11|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ systemErrorHook m0 : 12|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ OSErrorHook m0 : 13|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ systemTaskOverRun m0 : 14|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ OSTaskSchemeError m0 : 15|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ systemTaskJitter m0 : 16|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ DMATransferError m0 : 17|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ asicOscillatorError m0 : 18|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ RBBLMShaftShiftError m0 : 19|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ assertionFault m0 : 20|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ unsupportedHW m0 : 21|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ supplyASICInitFault m0 : 22|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ VPREU5VOutOfRange m0 : 23|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ IREFOutOfRange m0 : 24|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ U5VTestFault m0 : 25|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ U5VOutOfRange m0 : 26|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ chargePumpFault m0 : 27|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ecuClockTestFault m0 : 28|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ecuBistCmdTestFault m0 : 29|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ecuFastWdTestFault m0 : 30|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ecuBistFaultCtrFault m0 : 31|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ecuErrpinCounterFault m0 : 32|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ecuEnableElLowFault m0 : 33|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ decoupleBitTestFault m0 : 34|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ecuEnableElHighFault m0 : 35|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ecuWdStartuptestFault m0 : 36|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ecuEnableHyHighFault m0 : 37|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ecuEnableHyLowFault m0 : 38|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ MRGPathTestFault m0 : 39|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ecuWdSContinuousError m0 : 40|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ecuEnContinuousError m0 : 41|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ GTMRefFrequencyError m0 : 42|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ GTMTbuMonError m0 : 43|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ micAsicClkInError m0 : 44|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ micAsicInitTestError m0 : 45|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ micSpiTransferError m0 : 46|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ NvMEepromWIP m0 : 47|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ WdhAsicWdErrorCntStuck m0 : 48|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ WdhAsicWdErrorCntLimit m0 : 49|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ WdhAsicWdCmdMissing m0 : 50|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ WdhSwBistConCnt m0 : 51|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ WdhTaskMonConCnt m0 : 52|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ VPreExternalFeeding m0 : 53|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ecuBandgap m0 : 54|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ AdcPinTest m0 : 55|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ AdcSelftestC5P m0 : 56|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ AdcPeripheralFault m0 : 57|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ UB6SupplyPathFault m0 : 58|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ UB6PlausiMonFault m0 : 59|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ microRegisterFault m0 : 60|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ NvMWriteCycleExceed m0 : 61|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ NvMEepromSize m0 : 62|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ NvMMigrationFault m0 : 63|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ AswSystemTimeOut m1 : 4|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ MICB6TransferError m1 : 5|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ tempSens2ShortToSupply m1 : 6|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ tempSens1ShortToGround m1 : 7|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ tempSens2ShortToGround m1 : 8|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ tempSens1ShortToSupply m1 : 9|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ tempSensImplausVoltage m1 : 10|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ chargePumpUndervoltage m1 : 11|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ greasingRoutineFault m1 : 12|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ notShutDownNvMWrite m1 : 13|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ notShutDownNvMRead m1 : 14|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ notShutDownRight m1 : 15|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ jumpInAdjustNvMRead m1 : 16|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ FindIdleDataNvMWrite m1 : 17|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ FindIdleRoutineFault m1 : 18|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ masterCylLengthRead m1 : 19|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ runOutMotorSaturated m1 : 20|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ wearOffsetCompNVMRead m1 : 21|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ motorTempHighLevel1 m1 : 22|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ motorTempHighLevel2 m1 : 23|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ travelDeviation m1 : 24|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ motorSpeedDeviation m1 : 25|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ spindlePositionTooHigh m1 : 26|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ CANTransceiverHWFault m1 : 27|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ supplyUndervoltageLvl3 m1 : 28|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ supplyOvervoltageLvl3 m1 : 29|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ rotorSinOutOfRangeLow m1 : 30|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ rotorCosOutOfRangeLow m1 : 31|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ rotorSinOutOfRangeHigh m1 : 32|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ rotorCosOutOfRangeHigh m1 : 33|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ SMMOneRequestsInit m1 : 34|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ systemStartTimeOut m1 : 35|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ UEXSOvertemperature m1 : 36|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ XPASSEchoTimeDeviation m1 : 37|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ XPASSTimeOut m1 : 38|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ bridgeDriverMonError m1 : 39|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ bridgeDriverError m1 : 40|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ bridgeShortedPhase m1 : 41|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ bridgeSwitchInitError m1 : 42|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ current2OffsetHigh m1 : 43|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ current2OffsetLow m1 : 44|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ current1OffsetHigh m1 : 45|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ current1OffsetLow m1 : 46|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ bridgeDriverShort m1 : 47|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ LiPSUndervoltage m1 : 48|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ LiPS5VSupply m1 : 49|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ LiPS2PwmLineHigh m1 : 50|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ LiPS2PwmLineLow m1 : 51|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ LiPS2PwmTransmission m1 : 52|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ LiPS1SentLineHigh m1 : 53|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ LiPS1SentLineLow m1 : 54|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ LiPS1SentTransmission m1 : 55|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ LiPS1SentSensor m1 : 56|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ partyBusOff m1 : 57|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ chassisBusOff m1 : 58|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ supplyUndervoltageLvl2 m1 : 59|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ supplyOvervoltageLvl2 m1 : 60|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ RPSNvMReadFault m1 : 61|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ RPSWrongCalibData m1 : 62|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ RPSVectorRangeHigh m1 : 63|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ RPSVectorRangeLow m2 : 4|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ RPSVectorOscillating m2 : 5|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ bridgeDriverUnavail m2 : 6|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ OBDCurrent1OORHigh m2 : 7|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ OBDCurrent2OORHigh m2 : 8|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ OBDCurrent1OORLow m2 : 9|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ OBDCurrent2OORLow m2 : 10|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ BLMMuxerTimeoutError m2 : 11|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ loadDumpOnFSLTest m2 : 12|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ DTSFunctionalRangeLow m2 : 13|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ DTSFunctionalRangeHigh m2 : 14|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ DTSPlausiCheck1vs2 m2 : 15|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ DTSOffsetTooLow m2 : 16|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ DTSOffsetTooHigh m2 : 17|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ESPparty1DLC m2 : 18|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ESPparty1Timeout m2 : 19|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ESPparty1Checksum m2 : 20|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ESPparty1Counter m2 : 21|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ESPparty2DLC m2 : 22|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ESPparty2Timeout m2 : 23|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ESPparty2Checksum m2 : 24|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ESPparty2Counter m2 : 25|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ESPparty3DLC m2 : 26|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ESPparty3Timeout m2 : 27|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ESPparty3Checksum m2 : 28|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ESPparty3Counter m2 : 29|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ PSCMotorSizeReadFault m2 : 30|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ MLIGainMechReadFault m2 : 31|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ MLITMCAreaReadFault m2 : 32|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ motorTestFault m2 : 33|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ PSCGearRatioReadFault m2 : 34|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ PSCVoltageImplausible m2 : 35|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ PSCImpedanceTooHigh m2 : 36|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ PSCImpedanceTooLow m2 : 37|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ supplyUndervoltageLvl1 m2 : 38|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ supplyOvervoltageLvl1 m2 : 39|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ masterCylPressInvalid m2 : 40|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ DTSOffsHighSuspicious m2 : 41|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ FindIdleNvMReadError m2 : 42|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ DTSIDTimeOut m2 : 43|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ powerPackMismatch m2 : 44|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ idlePosNotDetected m2 : 45|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ESPpEstMaxInvalid m2 : 46|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ESPVehicleSpeedInvalid m2 : 47|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ESPpForceBlendInvalid m2 : 48|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ESPpMcVirtualInvalid m2 : 49|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ ESPqTargetExterInvalid m2 : 50|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ CANOvervoltage m2 : 51|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ CANUndervoltage m2 : 52|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ LVPowerStateTimeout m2 : 53|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ LVPowerStateChecksum m2 : 54|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ LVPowerStateDLC m2 : 55|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ LVPowerStateCounter m2 : 56|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ LVOffStateInvalid m2 : 57|1@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ LVGoingDownInvalid m2 : 58|1@1+ (1,0) [0|0] "" ESP_SIM
+
+BO_ 813 IBST_ecuInfo: 8 IBST
+ SG_ infoIndex M : 0|8@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ infoBuildType m10 : 8|8@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ infoComponentID m10 : 48|16@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ infoPcbaID m11 : 16|8@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ infoAssemblyID m11 : 24|8@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ infoUsageID m11 : 32|16@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ infoBootUdsProtoVersion m20 : 8|8@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ infoBootloaderCRC m20 : 32|32@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ infoApplicationCRC m13 : 32|32@1+ (1,0) [0|0] "" ESP_SIM
+ SG_ infoVariantCRC m22 : 32|32@1+ (1,0) [0|0] "" ESP_SIM
+
+
+CM_ "Munro Gen2 iBooster (Tesla Model 3/Y) test DBC, rev A5, for the VP1 development-vehicle test only. iBooster interface messages only. A5 adds 0x221 and the field meanings decoded from 8 commaai Model 3/Y Party CAN logs (bus 0) and the VP8 stationary pedal log of 24-Nov-2026. Bus: command frames go on the iBooster YAW pins (Tesla Party CAN, 500 kbit/s).";
+CM_ BU_ ESP_SIM "Munro test controller (a spare Series-M VCU) that stands in for the Tesla ESP and VCFRONT on the iBooster's yaw/party link.";
+CM_ BU_ IBST "Bosch iBooster Gen2 (Tesla Model 3/Y).";
+CM_ BO_ 907 "ESP_private1. Real ESP sends every 20 ms. Start sending before the iBooster supply is switched on.";
+CM_ SG_ 907 ESP_private1Checksum "CRC-8/SAE-J1850: poly 0x1D, init 0xFF, xorout 0xFF, over bytes 1..DLC-1 (byte 0 and the CAN ID excluded). Confirmed on every frame in the AMP3R capture, the KennyMillarSFX frames and the commaai Model 3/Y logs.";
+CM_ SG_ 907 ESP_private1Counter "Rolling 0-15, +1 per frame.";
+CM_ SG_ 907 ESP_private1Bit14 "Set in every frame on the real car, with or without a request. Send 1. (Was ESP_extBrakeRequest in A4; the real request flag is 0x38C bit 14.)";
+CM_ SG_ 907 ESP_vehicleSpeed "Vehicle speed from the ESP: 1.44 kph (0.4 m/s) per bit, fitted against DI_vehicleSpeed over 8 logs. 0 at standstill.";
+CM_ SG_ 907 ESP_brakePressure "ESP-measured brake pressure, assumed bar (tracks brake torque 1:1; 53 at a 0.5 g stop). 0 with no brake applied. The real ESP feeds this back live while it commands flow, so it is the likely pressure-loop input. The AMP3R capture value 5 is Tesla's auto-hold state.";
+CM_ BO_ 908 "ESP_private2: the external flow request. Real ESP sends every 10 ms.";
+CM_ SG_ 908 ESP_private2Checksum "CRC-8/SAE-J1850: poly 0x1D, init 0xFF, xorout 0xFF, over bytes 1..DLC-1 (byte 0 and the CAN ID excluded). Confirmed on every frame in the AMP3R capture, the KennyMillarSFX frames and the commaai Model 3/Y logs.";
+CM_ SG_ 908 ESP_extRequestEnable "External request flag. Set only while the ESP has a request active (hold, auto-hold, standstill with foot on pedal). Must be 1 for the iBooster to follow qTargetExt.";
+CM_ SG_ 908 ESP_qTargetExt "External master-cylinder flow target. Raw 32256 (0x7E00) = 0 = hold. Positive = apply, negative = release. Scaling 1/128 ml/s per bit is unverified. Real ESP range seen across 1,850 logs: about +52 to -100. The iBooster integrates this: any non-zero value keeps the rod moving.";
+CM_ BO_ 909 "ESP_private3, DLC 7. Real ESP sends every 10 ms. Bytes 2-4 = 0, bits 40-42 = 0, bit 54 = 1 in all logs.";
+CM_ SG_ 909 ESP_private3Checksum "CRC-8/SAE-J1850: poly 0x1D, init 0xFF, xorout 0xFF, over bytes 1..DLC-1 (byte 0 and the CAN ID excluded). Confirmed on every frame in the AMP3R capture, the KennyMillarSFX frames and the commaai Model 3/Y logs.";
+CM_ SG_ 909 ESP_pMcVirtual "Virtual master-cylinder pressure from the ESP. Raw 200 = 0 bar; about 6.6 raw per 0x38B pressure count (provisional 0.15 bar/bit). Send it consistent with ESP_brakePressure.";
+CM_ BO_ 545 "VCFRONT_LVPowerState (Tesla body controller) on Party CAN, every 50 ms, alternating index 0 and 1. The iBooster raises LVPowerStateTimeout (alert matrix index 2) without it: seen on VP8. Replay the Tesla template: index 0 = 60 55 55 15 54 51 c1 cs, index 1 = 61 05 55 55 01 00 c0 cs (c = counter nibble, shared by both indices). Bytes vary slightly between cars; these are the most common.";
+CM_ SG_ 545 VCFRONT_index1Raw "Index 1 payload, bytes 1-5, undecoded. Send 05 55 55 01 00.";
+CM_ SG_ 545 VCFRONT_vehiclePowerState "3 = DRIVE in every log.";
+CM_ SG_ 545 VCFRONT_iBoosterLVState "1 = LV_ON in every log.";
+CM_ SG_ 545 VCFRONT_LVPowerStateCounter "Rolling 0-15, +1 per frame across both indices.";
+CM_ SG_ 545 VCFRONT_LVPowerStateChecksum "Tesla additive checksum: = (sum of the other bytes + ID low byte + ID high byte) & 0xFF. Confirmed 400/400.";
+CM_ BO_ 925 "iBooster status, as in Munro's existing read-only DBC. Main feedback for the tests. Real iBooster sends every 40 ms.";
+CM_ SG_ 925 IBST_statusChecksum "Tesla additive checksum: = (sum of the other bytes + ID low byte + ID high byte) & 0xFF. Confirmed on 14,526 frames.";
+CM_ SG_ 925 IBST_internalState "Seen: 0 idle, 2 driver braking, 3 external request in progress (output rod ahead of input rod), 5 transition to idle.";
+CM_ SG_ 925 IBST_driverBrakeApply "FAULT with iBoosterStatus FAILURE was traced by KennyMillarSFX to a bad pedal-sensor connection.";
+CM_ BO_ 910 "0x38E from the iBooster on yaw/party every 10 ms, DLC 6, J1850.";
+CM_ SG_ 910 IBST_inputRod "Driver input rod. Same as 0x39D rod position.";
+CM_ SG_ 910 IBST_outputRod "Output rod (boost body). During external applies it leads the input rod by up to 2.7 mm (median 2.3 mm over 743 Tesla requests) and draws the input rod and pedal along with it. Use it for external-apply travel; the lead is a candidate driver-override signal.";
+CM_ BO_ 911 "0x38F from the iBooster on yaw/party every 20 ms, DLC 6, J1850. Payload undecoded.";
+CM_ SG_ 911 IBST_private2Checksum "CRC-8/SAE-J1850: poly 0x1D, init 0xFF, xorout 0xFF, over bytes 1..DLC-1 (byte 0 and the CAN ID excluded). Confirmed on every frame in the AMP3R capture, the KennyMillarSFX frames and the commaai Model 3/Y logs.";
+CM_ BO_ 861 "iBooster alert matrix on vehicle CAN, index 0-3 every 330 ms (each index about every 1.3 s). Index 3 carries no decoded signals. Index 2 holds the party-frame timeouts. VP8 in fallback (no yaw link) shows only ESPparty1/2/3Timeout and LVPowerStateTimeout; runOutMotorSaturated and spindlePositionTooHigh stayed clear up to 135 bar.";
+CM_ BO_ 813 "iBooster ECU info on vehicle CAN, every 2 s. ID CLASH: Munro's environment sensor also transmits 0x32D on Series-M vehicle CAN (VP8 Absolute_Pressure corrupted every 2 s). Move the sensor's ID.";
+BA_DEF_ BO_ "GenMsgSendType" ENUM "Cyclic","NoMsgSendType";
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 10000;
+BA_DEF_ SG_ "GenSigStartValue" INT 0 65535;
+BA_DEF_DEF_ "GenMsgSendType" "NoMsgSendType";
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_DEF_DEF_ "GenSigStartValue" 0;
+BA_ "GenMsgSendType" BO_ 907 0;
+BA_ "GenMsgCycleTime" BO_ 907 20;
+BA_ "GenMsgSendType" BO_ 908 0;
+BA_ "GenMsgCycleTime" BO_ 908 10;
+BA_ "GenMsgSendType" BO_ 909 0;
+BA_ "GenMsgCycleTime" BO_ 909 10;
+BA_ "GenSigStartValue" SG_ 907 ESP_private1Bit14 1;
+BA_ "GenMsgSendType" BO_ 545 0;
+BA_ "GenMsgCycleTime" BO_ 545 50;
+BA_ "GenSigStartValue" SG_ 545 VCFRONT_vehiclePowerState 3;
+BA_ "GenSigStartValue" SG_ 545 VCFRONT_iBoosterLVState 1;
+BA_ "GenSigStartValue" SG_ 545 VCFRONT_espLVState 1;
+BA_ "GenSigStartValue" SG_ 908 ESP_qTargetExt 32256;
+BA_ "GenSigStartValue" SG_ 909 ESP_private3Bits40 0;
+BA_ "GenSigStartValue" SG_ 909 ESP_pMcVirtual 200;
+BA_ "GenSigStartValue" SG_ 909 ESP_private3Bits54 1;
+VAL_ 908 ESP_extRequestEnable 0 "DISABLED" 1 "ENABLED" ;
+VAL_ 925 IBST_iBoosterStatus 0 "IBOOSTER_OFF" 1 "IBOOSTER_INIT" 2 "IBOOSTER_FAILURE" 3 "IBOOSTER_DIAGNOSTIC" 4 "IBOOSTER_ACTIVE_GOOD_CHECK" 5 "IBOOSTER_READY" 6 "IBOOSTER_ACTUATION" ;
+VAL_ 925 IBST_driverBrakeApply 0 "NOT_INIT_OR_OFF" 1 "BRAKES_NOT_APPLIED" 2 "DRIVER_APPLYING_BRAKES" 3 "FAULT" ;
+VAL_ 925 IBST_internalState 0 "NO_MODE_ACTIVE" 1 "PRE_DRIVE_CHECK" 2 "LOCAL_BRAKE_REQUEST" 3 "EXTERNAL_BRAKE_REQUEST" 4 "DIAGNOSTIC" 5 "TRANSITION_TO_IDLE" 6 "POST_DRIVE_CHECK" ;
+VAL_ 861 alertMatrixIndex 0 "AlertMatrix0" 1 "AlertMatrix1" 2 "AlertMatrix2" 3 "AlertMatrix3" ;
+VAL_ 545 VCFRONT_vehiclePowerState 0 "OFF" 1 "CONDITIONING" 2 "ACCESSORY" 3 "DRIVE" ;
+VAL_ 545 VCFRONT_iBoosterLVState 0 "LV_OFF" 1 "LV_ON" 2 "LV_GOING_DOWN" 3 "LV_FAULT" ;
+VAL_ 545 VCFRONT_espLVState 0 "LV_OFF" 1 "LV_ON" 2 "LV_GOING_DOWN" 3 "LV_FAULT" ;
